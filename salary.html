@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>My Salary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2ef;--card:#fff;--tx:#14201a;--mu:#66736b;--ac:#14804f;--rd:#c0432e;--bd:#e0e6e2;--c2:#2f7fc4;--c3:#e0a02c;--c4:#8d9a92;--g1:#0e5c46;--g2:#1fa36b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1411;--card:#18211c;--tx:#eef3ef;--mu:#93a39a;--ac:#4fd69b;--rd:#f08a76;--bd:#28352e;--c2:#6db0ee;--c3:#f0be5a;--c4:#7f8e85;--g1:#0b3f33;--g2:#17805a}}
+:root[data-theme="dark"]{--bg:#0e1411;--card:#18211c;--tx:#eef3ef;--mu:#93a39a;--ac:#4fd69b;--rd:#f08a76;--bd:#28352e;--c2:#6db0ee;--c3:#f0be5a;--c4:#7f8e85;--g1:#0b3f33;--g2:#17805a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+small{color:var(--mu);display:block;font-size:12px}.neg{color:var(--rd)}.ok{color:var(--ac)}
+.st{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin:22px 4px 10px;font-weight:600}
+.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(20,128,79,.25)}
+.hero small{color:rgba(255,255,255,.75)}.hero .big{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:2px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip2{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 12px}.chip2 b{display:block;font-size:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}.full{grid-column:1/-1}
+input{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:9px 14px;cursor:pointer}
+button.p{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;font-weight:700;padding:13px;width:100%;margin-top:12px;border-radius:16px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.mini div{background:var(--bg);border-radius:12px;padding:8px 4px;text-align:center}.mini b{display:block;font-size:17px}.mini small{font-size:10px}
+.mini .pd{background:var(--ac);color:#fff}.mini .pd small{color:rgba(255,255,255,.85)}
+.ln{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--bd)}.ln:last-child{border:0}
+.ln>i{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}.ln span{flex:1}.ln b{white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg);margin-top:8px}
+.sum.t{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.sum.t small{color:rgba(255,255,255,.8)}.sum b{font-size:19px}.sum.t b{font-size:24px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;display:flex;gap:10px;align-items:center;padding:12px;border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tile b{display:block;font-size:16px}.tile>div:last-child span{font-size:12px;color:var(--mu)}
+.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;flex:none}
+.ring i{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:10px;font-weight:700;font-style:normal}
+.sh{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:22px 22px 0 0;padding:18px}
+.sh h2{margin:0;font-size:22px}.sh small{color:rgba(255,255,255,.8)}
+.sb{background:var(--card);border:1px solid var(--bd);border-top:0;border-radius:0 0 22px 22px;padding:14px 16px 16px;margin-bottom:12px}
+.row{display:flex;gap:8px;margin-top:8px}.row input{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:3px 10px;background:var(--bg)}
+h3{margin:14px 0 2px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+details summary{cursor:pointer;color:var(--mu);font-size:13px;margin-top:10px}
+</style></head><body><main>
+<div id="home"><div id="hero"></div>
+<div class="card"><b style="font-size:17px">Create salary slip</b><small style="margin-bottom:10px">Enter the days you worked. Everything else is worked out.</small>
+<div class="fg" id="cf"><div class="full"><label>Salary month</label><input type="month" id="kM" value="2026-12"></div>
+<div><label>Days worked</label><input type="number" id="kD" step="0.5" inputmode="decimal"></div>
+<div><label>Week off (blank = Sundays)</label><input type="number" id="kW" step="0.5"></div>
+<div class="full"><label>Total monthly salary</label><input type="number" id="kT" value="37000"></div></div>
+<details><summary>Deduction base from company slip</summary><div class="fg" style="margin-top:8px"><div><label>Basic rate</label><input type="number" id="kB" value="17200"></div><div><label>Bonus rate</label><input type="number" id="kO" value="1433"></div></div></details>
+<div id="co"></div></div>
+<div id="tiles"></div></div>
+<div id="det" hidden></div>
+<script id="d" type="application/json">[{"m":"2026-07","tot":37000,"from":18,"dw":12,"wo":2,"epf":921,"esi":63,"er":[282,639,271,38,38],"on":[{"a":7083,"d":"2026-08-07"}],"cash":[{"a":7400,"d":"2026-08-21"}]},{"m":"2026-08","tot":37000,"from":0,"dw":26,"wo":4,"epf":1800,"esi":134,"er":[550,1250,580,75,75],"on":[{"a":15888,"d":"2026-09-07"}],"cash":[{"a":15400,"d":"2026-09-18"}]},{"m":"2026-09","tot":37000,"from":0,"dw":26,"wo":4,"epf":1920,"esi":130,"er":[587,1333,564,80,80],"on":[{"a":15283,"d":"2026-10-07"}],"cash":[{"a":14000,"d":"2026-10-17"}]},{"m":"2026-10","tot":37000,"from":0,"dw":25.5,"wo":4,"epf":1964,"esi":133,"er":[601,1363,577,82,82],"on":[{"a":15635,"d":"2026-11-07"}],"cash":[{"a":15750,"d":"2026-11-18"}]},{"m":"2026-11","tot":37000,"from":0,"dw":25,"wo":5,"epf":2064,"esi":140,"er":[631,1433,606,86,86],"on":[{"a":16429,"d":"2026-12-07"}],"cash":[{"a":15700,"d":"2026-12-17"}]},{"m":"2026-12","tot":37000,"from":0,"dw":27,"wo":4,"epf":2064,"esi":140,"er":[631,1433,606,86,86],"on":[],"cash":[]}]</script>
+<script>
+let recs=(function(){try{const v=localStorage.getItem('sal_recs_v1');if(v)return JSON.parse(v)}catch(e){}return JSON.parse(document.getElementById('d').textContent)})(),art=null,ed=false;
+const $=id=>document.getElementById(id);
+const fm=n=>(n<0?'−':'')+'₹'+Math.abs(Number(n)).toLocaleString('en-IN',{maximumFractionDigits:2});
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mname=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4),sname=m=>MN[+m.slice(5)-1].slice(0,3)+' '+m.slice(0,4);
+const fd=d=>{if(!d)return 'No date';const[y,m,x]=d.split('-').map(Number);return x+' '+MN[m-1].slice(0,3)+' '+y};
+const dim=m=>{const[y,o]=m.split('-').map(Number);return new Date(y,o,0).getDate()};
+const sun=m=>{const[y,o]=m.split('-').map(Number);let c=0;for(let d=1;d<=dim(m);d++)if(new Date(y,o-1,d).getDay()===0)c++;return c};
+const nxt=m=>{let[y,o]=m.split('-').map(Number);if(++o>12){o=1;y++}return MN[o-1]+' '+y};
+const sm=a=>(a||[]).reduce((x,y)=>x+y.a,0),add=a=>a.reduce((x,y)=>x+y,0);
+const NM=[['Employer PF (EPF 3.67%)','Company’s part of your PF'],['Employer pension (FPS 8.33%)','Goes to your pension fund'],['Employer ESI 3.25%','Medical cover'],['PF admin charge (A/c No.2)','0.5% of Basic'],['EDLI insurance (A/c No.21)','0.5% of Basic']];
+function C(r){const D=dim(r.m),eff=D-(r.from>0?r.from-1:0),sc=eff-r.wo,ab=Math.max(0,sc-r.dw),pd=r.dw+r.wo,sal=Math.round(r.tot*pd/D),ded=r.epf+r.esi,emp=add(r.er),td=ded+emp,pay=sal-td,on=sm(r.on),cs=sm(r.cash),rec=on+cs;return{D,sc,ab,pd,sal,ded,emp,td,pay,on,cs,rec,df:rec-pay}}
+function status(c){if(!c.rec)return['Not received yet','']; if(Math.abs(c.df)<=1)return['Complete ✓','ok'];return c.df<0?[fm(-c.df)+' pending','neg']:[fm(c.df)+' extra','ok']}
+const L=(c,l,s,v)=>'<div class="ln"><i style="background:var('+c+')"></i><span>'+l+(s?'<small>'+s+'</small>':'')+'</span><b>'+v+'</b></div>';
+function hero(){const o=add(recs.map(r=>sm(r.on))),c=add(recs.map(r=>sm(r.cash)));
+$('hero').innerHTML='<div class="hero"><small>Total salary received</small><div class="big">'+fm(o+c)+'</div><div class="chips"><div class="chip2"><small>Bank transfer</small><b>'+fm(o)+'</b></div><div class="chip2"><small>Cash</small><b>'+fm(c)+'</b></div><div class="chip2"><small>Salary slips</small><b>'+recs.length+'</b></div></div></div>'}
+function tiles(){const s=[...recs].sort((a,b)=>b.m.localeCompare(a.m));
+$('tiles').innerHTML='<div class="st">My salary slips</div><div class="tg">'+s.map(r=>{const c=C(r),p=c.pay>0?Math.min(100,Math.round(c.rec/c.pay*100)):0,t=status(c);
+return '<button class="tile" data-o="'+r.m+'" style="--p:'+p+'"><div class="ring"><i>'+p+'%</i></div><div><span>'+sname(r.m)+'</span><b>'+fm(c.pay)+'</b><small class="'+t[1]+'">'+t[0]+'</small></div></button>'}).join('')+'</div>'}
+const F=[['m','Month','month'],['tot','Total monthly salary'],['from','Joined on day of month (0 = full month)'],['dw','Days worked'],['wo','Week off'],['epf','EPF deducted'],['esi','ESI deducted'],['e0',NM[0][0]],['e1',NM[1][0]],['e2',NM[2][0]],['e3',NM[3][0]],['e4',NM[4][0]]];
+function form(r){const v=k=>k[0]=='e'&&k.length==2?r.er[+k[1]]:(r[k]??'');
+return '<form id="ef" class="card fg">'+F.map(f=>'<div'+(f[0]=='m'?' class="full"':'')+'><label>'+f[1]+'</label><input name="'+f[0]+'" type="'+(f[2]||'number')+'" step="any" value="'+v(f[0])+'" required></div>').join('')+'<div class="full row"><button class="p" type="submit" style="margin:0">Save</button><button type="button" id="cx">Cancel</button></div></form>'}
+function payBox(r,k,title,sub){return '<h3>'+title+'</h3>'+(r[k]||[]).map((c,j)=>L(k=='on'?'--ac':'--c2',sub,fd(c.d),fm(c.a)).replace('</b></div>','</b><button data-del="'+k+','+j+'" style="padding:0 8px;margin-left:6px">✕</button></div>')).join('')+
+'<div class="row"><input type="number" id="a_'+k+'" placeholder="Amount ₹"><input type="date" id="d_'+k+'"><button data-add="'+k+'">Add</button></div>'}
+function detail(r){const c=C(r),t=status(c),x=nxt(r.m);
+return '<div class="top"><button data-b="1">← Back</button><span><button data-e="1">Edit</button> <button data-x="1">Delete</button></span></div>'+(ed?form(r):'')+
+'<div class="sh"><small>Salary slip</small><h2>'+mname(r.m)+'</h2><small style="margin-top:6px">Mahabeer Prasad Maurya · Sr. Associate – Portfolio Mgmt.<br>Sales, Lucknow · Joined 18 Jul 2026</small></div>'+
+'<div class="sb"><div class="mini"><div><b>'+(c.sc)+'</b><small>Working days</small></div><div><b>'+r.wo+'</b><small>Week off</small></div><div><b>'+c.ab+'</b><small>Absent / half day</small></div><div class="pd"><b>'+c.pd+'</b><small>Paid days</small></div></div>'+
+'<small>Paid days = working days + week off − absent'+(r.from>0?' · from '+r.from+' '+MN[+r.m.slice(5)-1].slice(0,3):'')+'</small>'+
+'<h3>Salary</h3>'+L('--ac','Salary as per paid days',fm(r.tot)+' × '+c.pd+' ÷ '+c.D+' days',fm(c.sal))+
+'<h3>Deductions</h3>'+L('--c3','Provident Fund (EPF) 12%','Your retirement savings','−'+fm(r.epf))+L('--c3','Health insurance (ESI) 0.75%','Medical cover','−'+fm(r.esi))+
+NM.map((q,k)=>L('--c4',q[0],q[1],'−'+fm(r.er[k]))).join('')+
+'<div class="sum"><span>Total deduction</span><b class="neg">−'+fm(c.td)+'</b></div>'+
+'<div class="sum t"><span>Total payable<small>'+fm(c.sal)+' − '+fm(c.td)+'</small></span><b>'+fm(c.pay)+'</b></div></div>'+
+'<div class="card"><b style="font-size:17px">Money received</b><small>Bank transfer on 7 '+x+', cash on 15 '+x+'</small>'+payBox(r,'on','Bank transfer (online)','Bank transfer')+payBox(r,'cash','Cash','Cash')+
+'<div class="sum" style="margin-top:14px"><span>Total received<small class="'+t[1]+'">'+t[0]+'</small></span><b>'+fm(c.rec)+'</b></div></div>'}
+function route(){const h=location.hash.slice(1),r=h.startsWith('m-')?recs.find(x=>x.m===h.slice(2)):null;
+$('home').hidden=!!r;$('det').hidden=!r;if(r)$('det').innerHTML=detail(r);else{ed=false;hero();tiles()}if(r)scrollTo(0,0)}
+function save(){route();try{localStorage.setItem('sal_recs_v1',JSON.stringify(recs))}catch(e){}}
+function cmp(){const m=$('kM').value||'2026-12',D=dim(m),sw=sun(m);$('kW').placeholder='Sundays: '+sw;
+const dw=+$('kD').value||0,wo=$('kW').value===''?sw:+$('kW').value,T=+$('kT').value||0,B=+$('kB').value||0,O=+$('kO').value||0;
+const sc=D-wo,ab=Math.max(0,sc-dw),pd=dw+wo,f=pd/D,be=Math.round(B*f),oe=Math.round(O*f),g=be+oe,epf=Math.round(be*.12),esi=Math.ceil(g*.0075),
+er=[Math.round(be*.0367),Math.round(be*.0833),Math.ceil(g*.0325),Math.round(be*.005),Math.round(be*.005)],td=epf+esi+add(er),sal=Math.round(T*f);
+window.LS={m,tot:T,dw,wo,epf,esi,er};
+$('co').innerHTML=!dw?'':'<div class="mini"><div><b>'+sc+'</b><small>Working days</small></div><div><b>'+wo+'</b><small>Week off</small></div><div><b>'+ab+'</b><small>Absent / half day</small></div><div class="pd"><b>'+pd+'</b><small>Paid days</small></div></div>'+
+'<div class="sum"><span>Salary for '+pd+' paid days</span><b>'+fm(sal)+'</b></div><div class="sum"><span>Total deduction</span><b class="neg">−'+fm(td)+'</b></div><div class="sum t"><span>Total payable</span><b>'+fm(sal-td)+'</b></div>'+
+'<details><summary>See every deduction</summary>'+L('--c3','Provident Fund (EPF) 12%','','−'+fm(epf))+L('--c3','Health insurance (ESI) 0.75%','','−'+fm(esi))+NM.map((q,k)=>L('--c4',q[0],'','−'+fm(er[k]))).join('')+'</details>'+
+'<button class="p" id="mk">Create slip &amp; save</button>'}
+document.addEventListener('input',e=>{if(e.target.closest('#cf')||e.target.closest('details'))cmp()});
+const cur=()=>recs.find(x=>x.m===location.hash.slice(3));
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,r=cur();
+if(d.o)location.hash='m-'+d.o;else if(d.b)location.hash='';
+else if(t.id==='mk'&&window.LS){const S=window.LS,k=recs.findIndex(x=>x.m===S.m);if(k>=0)Object.assign(recs[k],S);else recs.push({...S,from:0,on:[],cash:[]});save();location.hash='m-'+S.m}
+else if(d.e){ed=true;route()}else if(t.id==='cx'){ed=false;route()}
+else if(d.x){if(d.s){recs.splice(recs.indexOf(r),1);location.hash='';save()}else{d.s=1;t.textContent='Tap again to delete'}}
+else if(d.add){const a=+$('a_'+d.add).value;if(a>0){r[d.add].push({a,d:$('d_'+d.add).value});save()}}
+else if(d.del){const[k,j]=d.del.split(',');r[k].splice(+j,1);save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const r=cur(),o={};F.forEach(f=>{const v=e.target.elements[f[0]].value;o[f[0]]=f[2]?v:+v});
+if(o.m!==r.m&&recs.some(x=>x.m===o.m))return;o.er=[o.e0,o.e1,o.e2,o.e3,o.e4];['e0','e1','e2','e3','e4'].forEach(k=>delete o[k]);
+Object.assign(r,o);ed=false;location.hash='m-'+o.m;save()});
+addEventListener('hashchange',route);
+route();cmp();
+
+</script></main></body></html>
